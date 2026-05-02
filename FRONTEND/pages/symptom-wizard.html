@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hitayu — Check Symptoms</title>
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/wizard.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="brand">Hita<span>yu</span></div>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="symptom-wizard.html" class="active">Check symptoms</a>
+      <a href="history.html">History</a>
+    </div>
+    <button class="btn-nav-cta">Get started</button>
+  </nav>
+
+  <!-- WIZARD WRAPPER -->
+  <div class="wizard-wrap">
+
+    <!-- TOP HEADING -->
+    <div class="wizard-heading">
+      <h2>Symptom Check</h2>
+      <p>Answer a few questions to get your personalised AI diagnosis</p>
+    </div>
+
+    <!-- STEP INDICATOR -->
+    <div class="step-bar">
+      <div class="step-item active" id="step-ind-1">
+        <div class="step-dot">1</div>
+        <div class="step-label">Basic Info</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step-item" id="step-ind-2">
+        <div class="step-dot">2</div>
+        <div class="step-label">Symptoms</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step-item" id="step-ind-3">
+        <div class="step-dot">3</div>
+        <div class="step-label">Severity</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step-item" id="step-ind-4">
+        <div class="step-dot">4</div>
+        <div class="step-label">Review</div>
+      </div>
+    </div>
+
+    <!-- STEP 1: BASIC INFO -->
+    <div class="step-content active" id="step-1">
+      <h3 class="step-title">Tell us about yourself</h3>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Age group</label>
+          <select class="form-input" id="age">
+            <option value="">Select age group</option>
+            <option>Under 18</option>
+            <option>18 – 40</option>
+            <option>41 – 60</option>
+            <option>60+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Biological sex</label>
+          <select class="form-input" id="sex">
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Prefer not to say</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">How long have you had these symptoms?</label>
+        <select class="form-input" id="duration">
+          <option value="">Select duration</option>
+          <option>Less than 1 day</option>
+          <option>1 – 2 days</option>
+          <option>3 – 5 days</option>
+          <option>1 – 2 weeks</option>
+          <option>More than 2 weeks</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Any known medical history? (optional)</label>
+        <textarea class="form-input form-textarea"
+          id="history"
+          placeholder="e.g. diabetes, hypertension, asthma..."></textarea>
+      </div>
+    </div>
+
+    <!-- STEP 2: SYMPTOMS -->
+    <div class="step-content" id="step-2">
+      <h3 class="step-title">What symptoms are you experiencing?</h3>
+      <p class="step-hint">Select all that apply</p>
+
+      <div class="chip-grid">
+        <div class="chip" onclick="toggleChip(this)">🌡️ Fever</div>
+        <div class="chip" onclick="toggleChip(this)">😴 Fatigue</div>
+        <div class="chip" onclick="toggleChip(this)">🤕 Headache</div>
+        <div class="chip" onclick="toggleChip(this)">🤧 Cough</div>
+        <div class="chip" onclick="toggleChip(this)">🤢 Nausea</div>
+        <div class="chip" onclick="toggleChip(this)">🤮 Vomiting</div>
+        <div class="chip" onclick="toggleChip(this)">💔 Chest pain</div>
+        <div class="chip" onclick="toggleChip(this)">😮‍💨 Breathlessness</div>
+        <div class="chip" onclick="toggleChip(this)">💪 Body ache</div>
+        <div class="chip" onclick="toggleChip(this)">👅 Sore throat</div>
+        <div class="chip" onclick="toggleChip(this)">🔴 Rash</div>
+        <div class="chip" onclick="toggleChip(this)">🚽 Diarrhoea</div>
+        <div class="chip" onclick="toggleChip(this)">👁️ Eye irritation</div>
+        <div class="chip" onclick="toggleChip(this)">👂 Ear pain</div>
+        <div class="chip" onclick="toggleChip(this)">🥶 Chills</div>
+        <div class="chip" onclick="toggleChip(this)">💧 Runny nose</div>
+        <div class="chip" onclick="toggleChip(this)">🫀 Palpitations</div>
+        <div class="chip" onclick="toggleChip(this)">🦵 Joint pain</div>
+      </div>
+
+      <div class="selected-count" id="selected-count">0 symptoms selected</div>
+    </div>
+
+    <!-- STEP 3: SEVERITY -->
+    <div class="step-content" id="step-3">
+      <h3 class="step-title">How severe do you feel overall?</h3>
+      <p class="step-hint">1 = Mild discomfort &nbsp;·&nbsp; 10 = Extremely severe</p>
+
+      <div class="severity-scale">
+        <div class="sev-btn" onclick="setSeverity(this, 1)">1</div>
+        <div class="sev-btn" onclick="setSeverity(this, 2)">2</div>
+        <div class="sev-btn" onclick="setSeverity(this, 3)">3</div>
+        <div class="sev-btn" onclick="setSeverity(this, 4)">4</div>
+        <div class="sev-btn" onclick="setSeverity(this, 5)">5</div>
+        <div class="sev-btn" onclick="setSeverity(this, 6)">6</div>
+        <div class="sev-btn" onclick="setSeverity(this, 7)">7</div>
+        <div class="sev-btn" onclick="setSeverity(this, 8)">8</div>
+        <div class="sev-btn" onclick="setSeverity(this, 9)">9</div>
+        <div class="sev-btn" onclick="setSeverity(this, 10)">10</div>
+      </div>
+      <div class="sev-labels">
+        <span>Mild</span>
+        <span>Moderate</span>
+        <span>Severe</span>
+      </div>
+
+      <div class="sev-feedback" id="sev-feedback">Select a number above</div>
+    </div>
+
+    <!-- STEP 4: REVIEW -->
+    <div class="step-content" id="step-4">
+      <h3 class="step-title">Review your information</h3>
+      <p class="step-hint">Make sure everything looks correct before submitting</p>
+
+      <div class="review-card">
+        <div class="review-row">
+          <span class="review-key">Age group</span>
+          <span class="review-val" id="rev-age">—</span>
+        </div>
+        <div class="review-row">
+          <span class="review-key">Sex</span>
+          <span class="review-val" id="rev-sex">—</span>
+        </div>
+        <div class="review-row">
+          <span class="review-key">Duration</span>
+          <span class="review-val" id="rev-duration">—</span>
+        </div>
+        <div class="review-row">
+          <span class="review-key">Severity</span>
+          <span class="review-val" id="rev-severity">—</span>
+        </div>
+        <div class="review-row">
+          <span class="review-key">Symptoms</span>
+          <span class="review-val" id="rev-symptoms">—</span>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        ⚠️ Hitayu provides AI-assisted suggestions only.
+        Always consult a qualified doctor for medical decisions.
+      </div>
+    </div>
+
+    <!-- FOOTER NAVIGATION -->
+    <div class="wizard-footer">
+      <button class="btn-outline" id="btn-back" onclick="prevStep()">
+        ← Back
+      </button>
+      <div class="step-counter" id="step-counter">Step 1 of 4</div>
+      <button class="btn-primary" id="btn-next" onclick="nextStep()">
+        Next →
+      </button>
+    </div>
+
+  </div><!-- end wizard-wrap -->
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    © 2025 Hitayu · AI-powered healthcare
+  </footer>
+
+  <script src="../js/wizard.js"></script>
+</body>
+</html>
