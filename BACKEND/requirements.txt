@@ -1,0 +1,8 @@
+Fastapi
+scikit-learn
+uvicorn
+xgboost
+mlflow
+pandas
+pydantic
+dvc
