@@ -1,0 +1,1 @@
+#loads the trained model , model.pkl fileand handles the POST/predict end point.t takes the list of symptoms sent from symptom-wizard.html, converts them into a format the model understands, runs the prediction, and returns the disease name and confidence score.
