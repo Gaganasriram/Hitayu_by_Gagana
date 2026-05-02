@@ -1,0 +1,1 @@
+#Handles the GET /find-specialist endpoint. It takes the disease name and returns the type of specialist the patient should visit. This feeds directly into your specialist-map.html Leaflet.js map.

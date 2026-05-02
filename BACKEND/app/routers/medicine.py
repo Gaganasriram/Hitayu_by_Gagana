@@ -1,0 +1,1 @@
+#Handles the POST /recommend-medicine endpoint. It takes the predicted disease name and returns a list of medicines associated with that disease. This powers the medicine section on your result.html page.
