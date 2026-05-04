@@ -1,1 +1,32 @@
-#it runs both the servers like mlflow and fastapi together in one command. 
+version: '3.8'
+
+services:
+  fastapi:
+    build: .
+    container_name: hita-ayu-fastapi
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/app/app
+      - ./data:/app/data
+      - ./models:/app/models
+    environment:
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+    depends_on:
+      - mlflow
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  mlflow:
+    image: python:3.10-slim
+    container_name: hita-ayu-mlflow
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlruns:/app/mlruns
+      - ./notebooks:/app/notebooks
+    working_dir: /app
+    command: bash -c "pip install mlflow && mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:///mlflow.db"
+
+volumes:
+  mlruns:
+  notebooks: 
