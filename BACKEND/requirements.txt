@@ -6,3 +6,7 @@ mlflow
 pandas
 pydantic
 dvc
+python-jose
+passlib 
+bcrypt
+python-multipart
