@@ -216,3 +216,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Add it to .gitignore if not already there
+echo "*.pkl" >> .gitignore
+echo "mlruns/" >> .gitignore
