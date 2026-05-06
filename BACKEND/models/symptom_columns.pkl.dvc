@@ -1,0 +1,5 @@
+outs:
+- md5: 5aaf864a455e46fa455a83ab71cb7a96
+  size: 7489
+  hash: md5
+  path: symptom_columns.pkl
