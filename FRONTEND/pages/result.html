@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnosis Result — HITA-AYU</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/result.css">
+</head>
+<body>
+
+    <!-- navbar -->
+    <nav class="navbar">
+        <div class="brand">HITA<span>-AYU</span></div>
+        <div class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="symptom-wizard.html">Symptom Check</a>
+            <a href="history.html">History</a>
+            <a href="specialist-map.html">Find Doctor</a>
+        </div>
+    </nav>
+
+    <!-- main content -->
+    <div class="result-wrap">
+
+        <!-- loading state — shown while API is fetching -->
+        <div class="loading" id="loading-state">
+            <div class="loading-spinner"></div>
+            Fetching your diagnosis...
+        </div>
+
+        <!-- result content — hidden until data loads -->
+        <div id="result-content" style="display:none">
+
+            <!-- disease + confidence -->
+            <div class="result-hero">
+                <p class="result-label">Predicted Condition</p>
+                <h1 class="result-disease" id="disease-name">—</h1>
+                <div class="result-confidence">
+                    <div class="confidence-dot"></div>
+                    <span id="confidence-text">—% confidence</span>
+                </div>
+            </div>
+
+            <!-- symptoms you selected -->
+            <div class="result-section">
+                <p class="section-title">Symptoms You Reported</p>
+                <div class="symptoms-wrap" id="symptoms-list"></div>
+            </div>
+
+            <!-- medicines -->
+            <div class="result-section">
+                <p class="section-title">💊 Recommended Medicines</p>
+                <p class="section-hint">
+                    Always consult a doctor before taking any medication
+                </p>
+                <ul class="medicine-list" id="medicines-list">
+                    <li>Loading...</li>
+                </ul>
+            </div>
+
+            <!-- precautions -->
+            <div class="result-section">
+                <p class="section-title">✅ Precautions</p>
+                <ul class="precaution-list" id="precautions-list">
+                    <li>Loading...</li>
+                </ul>
+            </div>
+
+            <!-- specialist -->
+            <div class="result-section">
+                <p class="section-title">👨‍⚕️ Recommended Specialist</p>
+                <div class="specialist-box">
+                    <div class="specialist-icon">🏥</div>
+                    <div class="specialist-info">
+                        <p>You should consult a</p>
+                        <h3 id="specialist-type">Loading...</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- disclaimer -->
+            <div class="result-disclaimer">
+                ⚠️ This diagnosis is AI-generated and for informational 
+                purposes only. Please consult a qualified medical professional 
+                before making any health decisions.
+            </div>
+
+            <!-- action buttons -->
+            <div class="result-actions">
+                <a href="symptom-wizard.html" class="btn-outline">
+                    ← Check Again
+                </a>
+                <a href="specialist-map.html" class="btn-primary">
+                    Find Nearby Doctor →
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- footer -->
+    <footer class="footer">
+        HITA-AYU © 2025 — AI-powered health assistant
+    </footer>
+
+    <script src="../js/results.js"></script>
+</body>
+</html>

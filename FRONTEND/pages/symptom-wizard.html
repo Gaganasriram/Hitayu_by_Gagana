@@ -1,210 +1,185 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Hitayu — Check Symptoms</title>
-  <link rel="stylesheet" href="../css/global.css" />
-  <link rel="stylesheet" href="../css/wizard.css" />
+    <meta charset="UTF-8">
+    <title>Symptom Wizard — HITA-AYU</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/wizard.css">
 </head>
 <body>
 
-  <!-- NAVBAR -->
-  <nav class="navbar">
-    <div class="brand">Hita<span>yu</span></div>
-    <div class="nav-links">
-      <a href="../index.html">Home</a>
-      <a href="symptom-wizard.html" class="active">Check symptoms</a>
-      <a href="history.html">History</a>
-    </div>
-    <button class="btn-nav-cta">Get started</button>
-  </nav>
+<div class="wizard-wrap">
 
-  <!-- WIZARD WRAPPER -->
-  <div class="wizard-wrap">
-
-    <!-- TOP HEADING -->
+    <!-- heading -->
     <div class="wizard-heading">
-      <h2>Symptom Check</h2>
-      <p>Answer a few questions to get your personalised AI diagnosis</p>
+        <h2>Symptom Checker</h2>
+        <p>Answer a few questions to get your diagnosis</p>
     </div>
 
-    <!-- STEP INDICATOR -->
+    <!-- step bar -->
     <div class="step-bar">
-      <div class="step-item active" id="step-ind-1">
-        <div class="step-dot">1</div>
-        <div class="step-label">Basic Info</div>
-      </div>
-      <div class="step-line"></div>
-      <div class="step-item" id="step-ind-2">
-        <div class="step-dot">2</div>
-        <div class="step-label">Symptoms</div>
-      </div>
-      <div class="step-line"></div>
-      <div class="step-item" id="step-ind-3">
-        <div class="step-dot">3</div>
-        <div class="step-label">Severity</div>
-      </div>
-      <div class="step-line"></div>
-      <div class="step-item" id="step-ind-4">
-        <div class="step-dot">4</div>
-        <div class="step-label">Review</div>
-      </div>
+        <div class="step-item" data-step="1">
+            <div class="step-dot">1</div>
+            <span class="step-label">Info</span>
+        </div>
+        <div class="step-line" data-after="1"></div>
+
+        <div class="step-item" data-step="2">
+            <div class="step-dot">2</div>
+            <span class="step-label">Symptoms</span>
+        </div>
+        <div class="step-line" data-after="2"></div>
+
+        <div class="step-item" data-step="3">
+            <div class="step-dot">3</div>
+            <span class="step-label">Severity</span>
+        </div>
+        <div class="step-line" data-after="3"></div>
+
+        <div class="step-item" data-step="4">
+            <div class="step-dot">4</div>
+            <span class="step-label">Review</span>
+        </div>
     </div>
 
-    <!-- STEP 1: BASIC INFO -->
-    <div class="step-content active" id="step-1">
-      <h3 class="step-title">Tell us about yourself</h3>
+    <!-- STEP 1 — Patient Info -->
+    <div class="step-content" data-step="1">
+        <p class="step-title">Basic Information</p>
+        <p class="step-hint">Tell us a little about yourself</p>
 
-      <div class="form-row">
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input class="form-input" id="patient-name" 
+                       type="text" placeholder="Your name">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Age</label>
+                <input class="form-input" id="patient-age" 
+                       type="number" placeholder="Your age">
+            </div>
+        </div>
+
         <div class="form-group">
-          <label class="form-label">Age group</label>
-          <select class="form-input" id="age">
-            <option value="">Select age group</option>
-            <option>Under 18</option>
-            <option>18 – 40</option>
-            <option>41 – 60</option>
-            <option>60+</option>
-          </select>
+            <label class="form-label">Gender</label>
+            <select class="form-input" id="patient-gender">
+                <option value="">Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
         </div>
+
+        <div class="wizard-footer">
+            <span class="step-counter">Step 1 of 4</span>
+            <button class="btn btn-primary" onclick="goToStep(2)">
+                Next →
+            </button>
+        </div>
+    </div>
+
+    <!-- STEP 2 — Symptoms -->
+    <div class="step-content" data-step="2">
+        <p class="step-title">Select Your Symptoms</p>
+        <p class="step-hint">Search and select all symptoms you are experiencing</p>
+
+        <!-- search box -->
         <div class="form-group">
-          <label class="form-label">Biological sex</label>
-          <select class="form-input" id="sex">
-            <option value="">Select</option>
-            <option>Male</option>
-            <option>Female</option>
-            <option>Prefer not to say</option>
-          </select>
+            <input 
+                class="form-input" 
+                id="symptom-search"
+                type="text" 
+                placeholder="Search symptoms e.g. fever, headache..."
+                oninput="searchSymptoms(this.value)"
+                autocomplete="off"
+            >
         </div>
-      </div>
 
-      <div class="form-group">
-        <label class="form-label">How long have you had these symptoms?</label>
-        <select class="form-input" id="duration">
-          <option value="">Select duration</option>
-          <option>Less than 1 day</option>
-          <option>1 – 2 days</option>
-          <option>3 – 5 days</option>
-          <option>1 – 2 weeks</option>
-          <option>More than 2 weeks</option>
-        </select>
-      </div>
+        <!-- symptom chips -->
+        <div class="chip-grid" id="chip-grid"></div>
 
-      <div class="form-group">
-        <label class="form-label">Any known medical history? (optional)</label>
-        <textarea class="form-input form-textarea"
-          id="history"
-          placeholder="e.g. diabetes, hypertension, asthma..."></textarea>
-      </div>
+        <!-- selected count -->
+        <p class="selected-count" id="selected-count">No symptoms selected</p>
+
+        <div class="wizard-footer">
+            <button class="btn btn-ghost" onclick="goToStep(1)">← Back</button>
+            <span class="step-counter">Step 2 of 4</span>
+            <button class="btn btn-primary" onclick="goToStep(3)">Next →</button>
+        </div>
     </div>
 
-    <!-- STEP 2: SYMPTOMS -->
-    <div class="step-content" id="step-2">
-      <h3 class="step-title">What symptoms are you experiencing?</h3>
-      <p class="step-hint">Select all that apply</p>
+    <!-- STEP 3 — Severity -->
+    <div class="step-content" data-step="3">
+        <p class="step-title">How severe are your symptoms?</p>
+        <p class="step-hint">Rate your overall discomfort level</p>
 
-      <div class="chip-grid">
-        <div class="chip" onclick="toggleChip(this)">🌡️ Fever</div>
-        <div class="chip" onclick="toggleChip(this)">😴 Fatigue</div>
-        <div class="chip" onclick="toggleChip(this)">🤕 Headache</div>
-        <div class="chip" onclick="toggleChip(this)">🤧 Cough</div>
-        <div class="chip" onclick="toggleChip(this)">🤢 Nausea</div>
-        <div class="chip" onclick="toggleChip(this)">🤮 Vomiting</div>
-        <div class="chip" onclick="toggleChip(this)">💔 Chest pain</div>
-        <div class="chip" onclick="toggleChip(this)">😮‍💨 Breathlessness</div>
-        <div class="chip" onclick="toggleChip(this)">💪 Body ache</div>
-        <div class="chip" onclick="toggleChip(this)">👅 Sore throat</div>
-        <div class="chip" onclick="toggleChip(this)">🔴 Rash</div>
-        <div class="chip" onclick="toggleChip(this)">🚽 Diarrhoea</div>
-        <div class="chip" onclick="toggleChip(this)">👁️ Eye irritation</div>
-        <div class="chip" onclick="toggleChip(this)">👂 Ear pain</div>
-        <div class="chip" onclick="toggleChip(this)">🥶 Chills</div>
-        <div class="chip" onclick="toggleChip(this)">💧 Runny nose</div>
-        <div class="chip" onclick="toggleChip(this)">🫀 Palpitations</div>
-        <div class="chip" onclick="toggleChip(this)">🦵 Joint pain</div>
-      </div>
+        <div class="severity-scale">
+            <button class="sev-btn" id="sev-1" onclick="selectSeverity(1)">1</button>
+            <button class="sev-btn" id="sev-2" onclick="selectSeverity(2)">2</button>
+            <button class="sev-btn" id="sev-3" onclick="selectSeverity(3)">3</button>
+            <button class="sev-btn" id="sev-4" onclick="selectSeverity(4)">4</button>
+            <button class="sev-btn" id="sev-5" onclick="selectSeverity(5)">5</button>
+        </div>
+        <div class="sev-labels">
+            <span>Mild</span>
+            <span>Severe</span>
+        </div>
+        <div class="sev-feedback" id="sev-feedback">
+            Select a number to rate your severity
+        </div>
 
-      <div class="selected-count" id="selected-count">0 symptoms selected</div>
+        <div class="wizard-footer">
+            <button class="btn btn-ghost" onclick="goToStep(2)">← Back</button>
+            <span class="step-counter">Step 3 of 4</span>
+            <button class="btn btn-primary" onclick="goToStep(4)">Next →</button>
+        </div>
     </div>
 
-    <!-- STEP 3: SEVERITY -->
-    <div class="step-content" id="step-3">
-      <h3 class="step-title">How severe do you feel overall?</h3>
-      <p class="step-hint">1 = Mild discomfort &nbsp;·&nbsp; 10 = Extremely severe</p>
+    <!-- STEP 4 — Review -->
+    <div class="step-content" data-step="4">
+        <p class="step-title">Review & Submit</p>
+        <p class="step-hint">Check your information before submitting</p>
 
-      <div class="severity-scale">
-        <div class="sev-btn" onclick="setSeverity(this, 1)">1</div>
-        <div class="sev-btn" onclick="setSeverity(this, 2)">2</div>
-        <div class="sev-btn" onclick="setSeverity(this, 3)">3</div>
-        <div class="sev-btn" onclick="setSeverity(this, 4)">4</div>
-        <div class="sev-btn" onclick="setSeverity(this, 5)">5</div>
-        <div class="sev-btn" onclick="setSeverity(this, 6)">6</div>
-        <div class="sev-btn" onclick="setSeverity(this, 7)">7</div>
-        <div class="sev-btn" onclick="setSeverity(this, 8)">8</div>
-        <div class="sev-btn" onclick="setSeverity(this, 9)">9</div>
-        <div class="sev-btn" onclick="setSeverity(this, 10)">10</div>
-      </div>
-      <div class="sev-labels">
-        <span>Mild</span>
-        <span>Moderate</span>
-        <span>Severe</span>
-      </div>
+        <div class="review-card">
+            <div class="review-row">
+                <span class="review-key">Name</span>
+                <span class="review-val" id="review-name">—</span>
+            </div>
+            <div class="review-row">
+                <span class="review-key">Age</span>
+                <span class="review-val" id="review-age">—</span>
+            </div>
+            <div class="review-row">
+                <span class="review-key">Gender</span>
+                <span class="review-val" id="review-gender">—</span>
+            </div>
+            <div class="review-row">
+                <span class="review-key">Severity</span>
+                <span class="review-val" id="review-severity">—</span>
+            </div>
+            <div class="review-row">
+                <span class="review-key">Symptoms</span>
+                <span class="review-val" id="review-symptoms">—</span>
+            </div>
+        </div>
 
-      <div class="sev-feedback" id="sev-feedback">Select a number above</div>
+        <div class="disclaimer">
+            ⚠️ This tool is for informational purposes only. 
+            Always consult a qualified medical professional for diagnosis.
+        </div>
+
+        <div class="wizard-footer">
+            <button class="btn btn-ghost" onclick="goToStep(3)">← Back</button>
+            <span class="step-counter">Step 4 of 4</span>
+            <button class="btn btn-primary" id="submit-btn" 
+                    onclick="submitDiagnosis()">
+                Submit for Diagnosis
+            </button>
+        </div>
     </div>
 
-    <!-- STEP 4: REVIEW -->
-    <div class="step-content" id="step-4">
-      <h3 class="step-title">Review your information</h3>
-      <p class="step-hint">Make sure everything looks correct before submitting</p>
+</div>
 
-      <div class="review-card">
-        <div class="review-row">
-          <span class="review-key">Age group</span>
-          <span class="review-val" id="rev-age">—</span>
-        </div>
-        <div class="review-row">
-          <span class="review-key">Sex</span>
-          <span class="review-val" id="rev-sex">—</span>
-        </div>
-        <div class="review-row">
-          <span class="review-key">Duration</span>
-          <span class="review-val" id="rev-duration">—</span>
-        </div>
-        <div class="review-row">
-          <span class="review-key">Severity</span>
-          <span class="review-val" id="rev-severity">—</span>
-        </div>
-        <div class="review-row">
-          <span class="review-key">Symptoms</span>
-          <span class="review-val" id="rev-symptoms">—</span>
-        </div>
-      </div>
-
-      <div class="disclaimer">
-        ⚠️ Hitayu provides AI-assisted suggestions only.
-        Always consult a qualified doctor for medical decisions.
-      </div>
-    </div>
-
-    <!-- FOOTER NAVIGATION -->
-    <div class="wizard-footer">
-      <button class="btn-outline" id="btn-back" onclick="prevStep()">
-        ← Back
-      </button>
-      <div class="step-counter" id="step-counter">Step 1 of 4</div>
-      <button class="btn-primary" id="btn-next" onclick="nextStep()">
-        Next →
-      </button>
-    </div>
-
-  </div><!-- end wizard-wrap -->
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    © 2025 Hitayu · AI-powered healthcare
-  </footer>
-
-  <script src="../js/wizard.js"></script>
+<script src="../js/wizard.js"></script>
 </body>
 </html>

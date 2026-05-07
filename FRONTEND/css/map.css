@@ -1,0 +1,173 @@
+/* ===== MAP PAGE ===== */
+.map-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+/* ===== TOP SECTION ===== */
+.map-header {
+  margin-bottom: 24px;
+}
+.map-header h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+.map-header p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* ===== DISEASE INFO CARD ===== */
+.disease-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 24px;
+  background: var(--gray-bg);
+}
+.disease-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--green-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.disease-card-info p {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+.disease-card-info h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: capitalize;
+}
+.disease-card-specialist {
+  margin-left: auto;
+  text-align: right;
+}
+.disease-card-specialist p {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.disease-card-specialist span {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--green-dark);
+}
+
+/* ===== LAYOUT ===== */
+.map-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 20px;
+  height: 560px;
+}
+
+/* ===== SIDEBAR ===== */
+.map-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+.sidebar-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.doctor-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.doctor-card:hover {
+  border-color: var(--green-mid);
+  box-shadow: 0 2px 8px rgba(29,158,117,0.1);
+}
+.doctor-card.active {
+  border-color: var(--green);
+  background: var(--green-light);
+}
+.doctor-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+.doctor-specialty {
+  font-size: 12px;
+  color: var(--green-dark);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.doctor-address {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+.doctor-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.doctor-rating {
+  font-size: 12px;
+  color: var(--amber);
+  font-weight: 500;
+}
+.doctor-distance {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+/* ===== MAP ===== */
+#map {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  z-index: 0;
+}
+
+/* ===== NO PREDICTION ===== */
+.no-prediction {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+.no-prediction h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+.no-prediction p {
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* ===== LOADING ===== */
+.map-loading {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-muted);
+  font-size: 14px;
+}

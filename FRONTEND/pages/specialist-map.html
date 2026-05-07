@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Specialist — HITA-AYU</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/map.css">
+
+    <!-- Leaflet.js for the map -->
+    <link rel="stylesheet" 
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script 
+          src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
+</head>
+<body>
+
+    <!-- navbar -->
+    <nav class="navbar">
+        <div class="brand">HITA<span>-AYU</span></div>
+        <div class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="symptom-wizard.html">Symptom Check</a>
+            <a href="history.html">History</a>
+            <a href="specialist-map.html" class="active">Find Doctor</a>
+        </div>
+    </nav>
+
+    <div class="map-wrap">
+
+        <!-- header -->
+        <div class="map-header">
+            <h2>Find a Specialist Near You</h2>
+            <p>Based on your diagnosis, we recommend the right specialist</p>
+        </div>
+
+        <!-- no prediction state -->
+        <div id="no-prediction" class="no-prediction" style="display:none">
+            <h3>No diagnosis found</h3>
+            <p>Please complete the symptom checker first to find specialists</p>
+            <a href="symptom-wizard.html" class="btn-primary">
+                Start Symptom Check →
+            </a>
+        </div>
+
+        <!-- main content -->
+        <div id="main-content" style="display:none">
+
+            <!-- disease + specialist info -->
+            <div class="disease-card">
+                <div class="disease-card-icon">🏥</div>
+                <div class="disease-card-info">
+                    <p>Predicted Condition</p>
+                    <h3 id="disease-display">—</h3>
+                </div>
+                <div class="disease-card-specialist">
+                    <p>Recommended Specialist</p>
+                    <span id="specialist-display">—</span>
+                </div>
+            </div>
+
+            <!-- map layout -->
+            <div class="map-layout">
+
+                <!-- sidebar — doctor list -->
+                <div class="map-sidebar">
+                    <p class="sidebar-title">
+                        Nearby Specialists
+                        <span id="doctor-count"></span>
+                    </p>
+                    <div id="doctor-list">
+                        <div class="map-loading">
+                            Finding doctors near you...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- map -->
+                <div id="map"></div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- footer -->
+    <footer class="footer">
+        HITA-AYU © 2025 — AI-powered health assistant
+    </footer>
+
+    <script src="../js/map.js"></script>
+</body>
+</html>
